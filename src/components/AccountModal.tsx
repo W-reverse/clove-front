@@ -65,11 +65,11 @@ export function AccountModal({ account, onClose }: AccountModalProps) {
     const validateAndProcessCookie = (cookieValue: string): { isValid: boolean; processedValue: string } => {
         let processedValue = cookieValue.trim()
 
-        if (processedValue.startsWith('sk-ant-sid01-')) {
+        if (processedValue.startsWith('sk-ant-sid')) {
             processedValue = `sessionKey=${processedValue}`
         }
 
-        const isValid = processedValue.startsWith('sessionKey=sk-ant-sid01-')
+        const isValid = processedValue.includes('sessionKey=sk-ant-sid')
 
         return { isValid, processedValue }
     }
@@ -160,8 +160,8 @@ export function AccountModal({ account, onClose }: AccountModalProps) {
             <AlertDialogContent>
                 <AlertDialogHeader>
                     <AlertDialogTitle>Cookie 格式警告</AlertDialogTitle>
-                    <AlertDialogDescription>
-                        检测到您输入的 Cookie 格式可能不正确。标准格式应包含 "sessionKey=sk-ant-sid01-" 开头。
+                        <AlertDialogDescription>
+                        检测到您输入的 Cookie 格式可能不正确。标准格式通常以 "sessionKey=sk-ant-sid" 开头（sid01/sid02 均可）。
                         <br />
                         <br />
                         如果您使用的是反向代理或自定义配置，可以忽略此警告继续提交。
